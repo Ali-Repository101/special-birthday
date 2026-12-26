@@ -10,13 +10,19 @@ const SWIPE_PX = 60;
 const roundButton =
   "grid h-12 w-12 place-items-center rounded-full bg-white text-plum shadow-lg transition-colors hover:bg-blush";
 
-type PhotoLightboxProps = { startIndex: number; onClose: () => void };
+type PhotoLightboxProps = {
+  startIndex: number;
+  /** Width divided by height, by photo URL. Unknown photos open square. */
+  shapes: Record<string, number>;
+  onClose: () => void;
+};
 
-export function PhotoLightbox({ startIndex, onClose }: PhotoLightboxProps) {
+export function PhotoLightbox({ startIndex, shapes, onClose }: PhotoLightboxProps) {
   const [index, setIndex] = useState(startIndex);
   const [direction, setDirection] = useState(1);
   const dialogRef = useRef<HTMLDivElement>(null);
   const memory = memories[index];
+  const shape = shapes[memory.src] ?? 1;
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -58,7 +64,7 @@ export function PhotoLightbox({ startIndex, onClose }: PhotoLightboxProps) {
       tabIndex={-1}
       onKeyDown={handleKeyDown}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 overflow-hidden bg-[#4b2348]/80 p-4 outline-none backdrop-blur-md"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 touch-none overflow-hidden overscroll-contain bg-[#4b2348]/90 p-4 outline-none sm:bg-[#4b2348]/80 sm:backdrop-blur-md"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -84,9 +90,14 @@ export function PhotoLightbox({ startIndex, onClose }: PhotoLightboxProps) {
             else if (offset.x > SWIPE_PX) move(-1);
           }}
           onClick={(event) => event.stopPropagation()}
-          className="w-[min(92vw,68dvh,40rem)] cursor-grab rounded-md bg-white p-3 pb-5 shadow-2xl active:cursor-grabbing sm:p-5"
+          // As wide as fits, without letting tall photos push the buttons away.
+          style={{ width: `min(92vw, 40rem, ${(60 * shape).toFixed(1)}dvh)` }}
+          className="min-w-60 cursor-grab rounded-md bg-white p-3 pb-5 shadow-2xl active:cursor-grabbing sm:p-5"
         >
-          <div className="relative aspect-square overflow-hidden rounded-sm bg-cream">
+          <div
+            className="relative overflow-hidden rounded-sm bg-cream"
+            style={{ aspectRatio: shape }}
+          >
             <MemoryPhoto memory={memory} sizes="(max-width: 700px) 92vw, 640px" fit="contain" />
           </div>
           <figcaption className="pt-4 text-center font-hand text-2xl leading-tight text-plum">

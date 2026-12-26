@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* A phone with its browser bars showing: little height to spare. */
+@custom-variant short (@media (max-width: 639px) and (max-height: 620px));
+
 @theme inline {
   --font-display: var(--font-yeseva), Georgia, serif;
   --font-sans: var(--font-figtree), system-ui, sans-serif;
@@ -33,11 +36,35 @@ body {
 button {
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 :focus-visible {
   outline: 3px solid var(--color-rose);
   outline-offset: 3px;
+}
+
+/* Page padding that also clears notches and the home indicator. */
+.stage {
+  --stage-top: 2rem;
+  padding-top: calc(var(--stage-top) + env(safe-area-inset-top));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+  padding-bottom: calc(1.75rem + env(safe-area-inset-bottom));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+}
+
+/* Leaves room for the floating music control. */
+.stage-with-music {
+  --stage-top: 4.75rem;
+}
+
+@media (min-width: 640px) {
+  .stage {
+    --stage-top: 5rem;
+    padding-bottom: 5rem;
+  }
 }
 
 /* Particles read their size, position and timing from inline variables. */
@@ -187,6 +214,14 @@ button {
 }
 .animate-spin-slow {
   animation: spin-slow 40s linear infinite;
+}
+
+/* Animated text shadows repaint every frame, so phones get a still glow. */
+@media (max-width: 639px) {
+  .animate-glow {
+    animation: none;
+    text-shadow: 0 0 26px #fff;
+  }
 }
 
 /* Reduced motion: hold everything still, and leave a few particles resting

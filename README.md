@@ -27,7 +27,7 @@ Everything is in `config/birthday.ts`:
 
 ## See it before the birthday
 
-The quiz and everything after it stay closed until 2 January 2027, 12:00 AM India time. Open `/?preview` to get a Continue button on the countdown. You can also set `adminCode` to a secret word that skips straight to the quiz when typed in the password box; it is off by default. To remove the wait for everyone, set `lockUntilBirthday: false`.
+The quiz and everything after it stay closed until 2 January 2027, 12:00 AM India time. Open `/?preview` to get a Continue button on the countdown. You can also set `adminCode` to a secret word that skips straight to the quiz when typed in the password box, or to `""` to turn that off. To remove the wait for everyone, set `lockUntilBirthday: false`.
 
 ## Good to know
 

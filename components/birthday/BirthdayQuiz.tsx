@@ -63,12 +63,15 @@ export function BirthdayQuiz({ onComplete }: { onComplete: () => void }) {
 
   return (
     <section className="w-full max-w-2xl">
-      <h1 className="font-display text-3xl leading-tight text-balance sm:text-5xl">
+      <h1 className="font-display text-[clamp(1.5rem,7.4vw,1.875rem)] leading-tight text-balance sm:text-5xl">
         {quiz.heading}
       </h1>
-      <p className="mt-3 text-lg text-balance">{quiz.subtitle}</p>
+      {/* Phones only need the instruction once; the space goes to the answers. */}
+      <p className={`mt-2 text-balance sm:mt-3 sm:text-lg ${index > 0 ? "max-sm:hidden" : ""}`}>
+        {quiz.subtitle}
+      </p>
 
-      <div className="mx-auto mt-8 flex max-w-md items-center gap-4">
+      <div className="mx-auto mt-5 flex sm:mt-8 max-w-md items-center gap-4">
         <div
           role="progressbar"
           aria-label="Quiz progress"
@@ -92,19 +95,19 @@ export function BirthdayQuiz({ onComplete }: { onComplete: () => void }) {
       <AnimatePresence mode="wait">
         <motion.div
           key={index}
-          className="relative mt-8"
+          className="relative mt-5 sm:mt-8"
           initial={{ opacity: 0, x: 60 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -60 }}
           transition={{ duration: 0.35 }}
         >
-          <h2 id="quiz-question" className="font-display text-2xl text-balance sm:text-3xl">
+          <h2 id="quiz-question" className="font-display text-[clamp(1.25rem,6.4vw,1.5rem)] leading-tight text-balance sm:text-3xl">
             {current.question}
           </h2>
           <div
             role="group"
             aria-labelledby="quiz-question"
-            className={`mt-6 grid gap-3 sm:gap-4 ${
+            className={`mt-4 grid gap-3 sm:mt-6 sm:gap-4 ${
               current.options.length === 4 ? "grid-cols-2" : "sm:grid-cols-3"
             }`}
           >
@@ -124,7 +127,7 @@ export function BirthdayQuiz({ onComplete }: { onComplete: () => void }) {
                         : { scale: 1, x: 0 }
                   }
                   transition={{ duration: 0.45 }}
-                  className={`relative flex min-h-20 items-center justify-center gap-3 rounded-3xl border-2 px-3 py-4 text-lg font-semibold shadow-[0_14px_30px_-18px_rgb(150_70_110/0.6)] transition-colors sm:min-h-32 sm:flex-col ${
+                  className={`relative flex min-h-18 items-center short:min-h-15 justify-center gap-3 rounded-3xl border-2 px-3 py-2 text-lg font-semibold shadow-[0_14px_30px_-18px_rgb(150_70_110/0.6)] transition-colors sm:min-h-32 sm:flex-col sm:py-4 ${
                     isRight
                       ? "z-10 border-rose bg-blush"
                       : isWrong
@@ -149,7 +152,7 @@ export function BirthdayQuiz({ onComplete }: { onComplete: () => void }) {
 
       <p
         role="status"
-        className="mt-5 flex min-h-14 items-center justify-center text-lg font-semibold text-rose-deep"
+        className="mt-3 flex min-h-12 items-center justify-center text-balance sm:mt-5 sm:min-h-14 sm:text-lg font-semibold text-rose-deep"
       >
         {feedback}
       </p>

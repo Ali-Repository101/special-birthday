@@ -24,7 +24,7 @@ export function FlowerShower({ onComplete }: { onComplete: () => void }) {
         {revealed ? (
           <motion.div key="birthday">
             <motion.h1
-              className="animate-glow font-display text-5xl leading-tight text-balance sm:text-7xl lg:text-8xl"
+              className="animate-glow font-display text-[clamp(2.4rem,12.5vw,3.25rem)] leading-tight text-balance sm:text-7xl lg:text-8xl"
               initial={{ opacity: 0, scale: 0.8, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1.4, ease: "easeOut" }}

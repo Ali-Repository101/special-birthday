@@ -9,7 +9,7 @@ const CANDLES = [
 /** Three tiers with a "1" and a "4" candle. Flames go out once lit is false. */
 export function Cake({ lit }: { lit: boolean }) {
   return (
-    <div className="relative h-56 w-56 sm:h-72 sm:w-72">
+    <div className="relative h-46 w-46 short:h-34 short:w-34 sm:h-72 sm:w-72">
       <svg viewBox="0 0 240 240" className="h-full w-full overflow-visible" aria-hidden="true">
         <defs>
           <radialGradient id="flame">

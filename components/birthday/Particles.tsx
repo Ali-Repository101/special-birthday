@@ -27,6 +27,12 @@ function seeded(seed: number) {
   return value - Math.floor(value);
 }
 
+/** Golden ratio steps keep any number of particles evenly spread out. */
+const SPREAD = 0.618034;
+
+/** Phones show this share of each layer: smaller screen, smaller battery. */
+const PHONE_SHARE = 0.65;
+
 const between = ([min, max]: [number, number], t: number) =>
   min + (max - min) * t;
 
@@ -42,7 +48,7 @@ export function Particles({ layers }: { layers: ParticleLayer[] }) {
           const Shape = SHAPES[layer.shape];
           const duration = between(layer.duration, seeded(seed + 1));
           const style = {
-            "--x": `${(((i + seeded(seed + 2)) / layer.count) * 100).toFixed(2)}%`,
+            "--x": `${(((i * SPREAD + seeded(seed + 2) * 0.05) % 1) * 100).toFixed(2)}%`,
             "--y": `${(seeded(seed + 3) * 92).toFixed(2)}%`,
             "--size": `${between(layer.size, seeded(seed + 4)).toFixed(1)}px`,
             "--sway": `${((seeded(seed + 5) - 0.5) * 140).toFixed(1)}px`,
@@ -54,7 +60,9 @@ export function Particles({ layers }: { layers: ParticleLayer[] }) {
           return (
             <span
               key={`${layerIndex}-${i}`}
-              className={`particle particle-${layer.motion}`}
+              className={`particle particle-${layer.motion} ${
+                i >= layer.count * PHONE_SHARE ? "max-sm:hidden" : ""
+              }`}
               style={style}
             >
               <Shape

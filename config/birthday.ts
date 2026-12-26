@@ -75,7 +75,7 @@ export const passwordGate = {
  * Type this in the password box to skip the countdown and go straight to the
  * quiz. Anyone who guesses it gets in early, so set it to "" to turn it off.
  */
-export const adminCode: string = "";
+export const adminCode: string = "admin";
 
 /** Add more objects here to ask more than one question, one after another. */
 export const passwordQuestions: PasswordQuestion[] = [
@@ -199,36 +199,37 @@ export const gallery = {
   button: "One more thing...",
 };
 
+/** "a_-90" in these URLs turns the photos upright; they were uploaded sideways. */
 export const memories: Memory[] = [
   {
-    src: "/images/memory-1.jpg",
+    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274626/WhatsApp_Image_2026-12-26_at_2.09.15_PM.jpg",
     caption: "A little moment, a big memory.",
-    alt: "Illustration of a mountain at sunrise framed by cherry blossom",
+    alt: "Two friends leaning their heads together with little golden moons on their faces",
   },
   {
-    src: "/images/memory-2.jpg",
+    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274626/WhatsApp_Image_2026-12-26_at_2.09.08_PM.jpg",
     caption: "Keep smiling, always!",
-    alt: "Illustration of smiling daisies in a meadow",
+    alt: "Two friends taking a selfie together at home",
   },
   {
-    src: "/images/memory-3.jpg",
+    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274626/WhatsApp_Image_2026-12-26_at_2.09.13_PM.jpg",
     caption: "Life is better with beautiful memories.",
-    alt: "Illustration of balloons floating above the clouds",
+    alt: "Two friends side by side, smiling in warm light",
   },
   {
-    src: "/images/memory-4.jpg",
+    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274625/WhatsApp_Image_2026-12-26_at_2.09.16_PM.jpg",
     caption: "Your happiness is contagious.",
-    alt: "Illustration of a cupcake with a single candle",
+    alt: "Two friends in a close-up selfie, one with a big smile",
   },
   {
-    src: "/images/memory-5.jpg",
+    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274625/WhatsApp_Image_2026-12-26_at_2.09.16_PM.jpg",
     caption: "More memories, more laughter!",
-    alt: "Illustration of string lights over rolling hills at dusk",
+    alt: "Two friends in a close-up selfie, one with a big smile",
   },
   {
-    src: "/images/memory-6.jpg",
+    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274626/WhatsApp_Image_2026-12-26_at_2.09.15_PM.jpg",
     caption: "Your story is just getting started.",
-    alt: "Illustration of a crescent moon and stars above an open book",
+    alt: "Two friends leaning their heads together with little golden moons on their faces",
   },
 ];
 

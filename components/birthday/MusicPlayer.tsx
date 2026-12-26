@@ -16,6 +16,26 @@ export function MusicPlayer() {
   const [muted, setMuted] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  // Phones can keep playing after she switches apps or locks the screen.
+  // Pause then, and pick the song up again when she comes back.
+  useEffect(() => {
+    let resume = false;
+    function handleVisibility() {
+      const audio = audioRef.current;
+      if (!audio) return;
+      if (document.hidden) {
+        resume = !audio.paused;
+        audio.pause();
+      } else if (resume) {
+        resume = false;
+        // If the browser refuses, the play button is still there.
+        audio.play().catch(() => undefined);
+      }
+    }
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, []);
+
   // Ease the volume up from silence every time playback begins.
   useEffect(() => {
     const audio = audioRef.current;
@@ -49,7 +69,7 @@ export function MusicPlayer() {
   }
 
   return (
-    <div className="fixed right-4 top-4 z-30 flex items-center gap-1 rounded-full bg-white/85 p-1 text-plum shadow-[0_10px_30px_-12px_rgb(110_60_140/0.6)] backdrop-blur-md">
+    <div className="fixed right-[max(1rem,env(safe-area-inset-right))] top-[calc(0.75rem+env(safe-area-inset-top))] z-30 flex items-center gap-1 rounded-full bg-white/95 p-1 text-plum shadow-[0_10px_30px_-12px_rgb(110_60_140/0.6)] sm:bg-white/85 sm:backdrop-blur-md">
       <audio
         ref={audioRef}
         src={music.src}

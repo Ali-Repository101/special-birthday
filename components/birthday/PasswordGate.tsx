@@ -49,6 +49,9 @@ export function PasswordGate({ onUnlock, onAdminUnlock }: PasswordGateProps) {
         setStep(step + 1);
         setGuess("");
       } else {
+        // Close the phone keyboard and bring the opening lock into view.
+        (document.activeElement as HTMLElement | null)?.blur();
+        window.scrollTo({ top: 0, behavior: "smooth" });
         setUnlocked(true);
       }
       return;
@@ -74,17 +77,17 @@ export function PasswordGate({ onUnlock, onAdminUnlock }: PasswordGateProps) {
         {unlocked && <Burst mix="sparkles" count={30} reach={210} />}
       </div>
 
-      <h1 className="mt-5 font-display text-[2.1rem] leading-[1.15] text-balance sm:text-5xl">
+      <h1 className="mt-4 font-display text-[clamp(1.55rem,8vw,2.1rem)] leading-[1.15] text-balance short:mt-2 sm:mt-5 sm:text-5xl">
         {passwordGate.heading}
       </h1>
-      <p className="mt-3 text-lg text-balance">{passwordGate.subtitle}</p>
+      <p className="mt-2 text-balance sm:mt-3 sm:text-lg">{passwordGate.subtitle}</p>
 
       <motion.form
         animate={card}
         onSubmit={handleSubmit}
-        className="mt-7 w-full max-w-md rounded-[2rem] bg-white/75 p-6 shadow-[0_24px_60px_-24px_rgb(110_60_140/0.45)] backdrop-blur-md sm:p-8"
+        className="mt-5 w-full max-w-md rounded-[2rem] bg-white/80 p-5 short:mt-4 shadow-[0_24px_60px_-24px_rgb(110_60_140/0.45)] sm:mt-7 sm:bg-white/75 sm:p-8 sm:backdrop-blur-md"
       >
-        <label htmlFor="secret" className="block font-display text-2xl">
+        <label htmlFor="secret" className="block font-display text-[clamp(1.2rem,6vw,1.5rem)] sm:text-2xl">
           {question}
         </label>
         <p id="secret-hint" className="mt-1.5 text-mauve">
@@ -103,12 +106,12 @@ export function PasswordGate({ onUnlock, onAdminUnlock }: PasswordGateProps) {
           enterKeyHint="go"
           aria-invalid={message !== ""}
           aria-describedby="secret-hint secret-message"
-          className="mt-5 h-13 w-full rounded-2xl border-2 border-lilac bg-white px-4 text-center text-lg placeholder:text-mauve/80 focus:border-rose focus:outline-none"
+          className="mt-4 h-13 w-full sm:mt-5 rounded-2xl border-2 border-lilac bg-white px-4 text-center text-lg placeholder:text-mauve/80 focus:border-rose focus:outline-none"
         />
         <p
           id="secret-message"
           role="status"
-          className="flex min-h-12 items-center justify-center py-2 font-medium text-rose-deep"
+          className="flex min-h-10 items-center justify-center py-1.5 leading-snug font-medium text-rose-deep"
         >
           {unlocked ? passwordGate.successMessage : message}
         </p>
@@ -117,7 +120,7 @@ export function PasswordGate({ onUnlock, onAdminUnlock }: PasswordGateProps) {
         </PrimaryButton>
       </motion.form>
 
-      <div className="mt-8">
+      <div className="mt-6 sm:mt-8">
         {secondsLeft === 0 ? (
           <div className="relative">
             <Burst mix="party" />

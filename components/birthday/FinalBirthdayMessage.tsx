@@ -12,7 +12,7 @@ export function FinalBirthdayMessage({ onReplay }: { onReplay: () => void }) {
   return (
     <section className="flex w-full max-w-3xl flex-col items-center">
       <motion.h1
-        className="animate-glow font-display text-[2.6rem] leading-[1.12] text-balance sm:text-6xl lg:text-7xl"
+        className="animate-glow font-display text-[clamp(1.75rem,9vw,2.5rem)] leading-[1.12] text-balance sm:text-6xl lg:text-7xl"
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease: "easeOut" }}
@@ -20,7 +20,7 @@ export function FinalBirthdayMessage({ onReplay }: { onReplay: () => void }) {
         {finalMessage.heading}
       </motion.h1>
 
-      <div className="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed font-medium text-pretty sm:text-xl sm:leading-relaxed">
+      <div className="mt-5 max-w-2xl space-y-3 text-[1.0625rem] leading-relaxed sm:mt-8 sm:space-y-4 font-medium text-pretty sm:text-xl sm:leading-relaxed">
         {finalMessage.paragraphs.map((paragraph, i) => (
           <motion.p
             key={i}
@@ -34,13 +34,13 @@ export function FinalBirthdayMessage({ onReplay }: { onReplay: () => void }) {
       </div>
 
       <motion.div
-        className="mt-9"
+        className="mt-6 sm:mt-9"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: endDelay, duration: 1.2 }}
       >
-        <p className="font-hand text-2xl sm:text-3xl">{finalMessage.signOff}</p>
-        <PrimaryButton className="mt-7" onClick={onReplay}>
+        <p className="font-hand text-[1.375rem] text-balance sm:text-3xl">{finalMessage.signOff}</p>
+        <PrimaryButton className="mt-5 sm:mt-7" onClick={onReplay}>
           <RotateCcw size={20} aria-hidden="true" />
           {finalMessage.replayButton}
         </PrimaryButton>

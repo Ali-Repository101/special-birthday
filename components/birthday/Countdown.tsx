@@ -47,15 +47,17 @@ export function CountdownClock({
       role="timer"
       className={
         large
-          ? "grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6"
-          : "grid grid-cols-4 gap-1.5 sm:gap-3"
+          ? "grid grid-cols-2 gap-4 short:gap-3 sm:grid-cols-4 sm:gap-6"
+          : "grid grid-cols-4 gap-1 sm:gap-3"
       }
     >
       {parts.map(({ label, value }, i) => (
         <div
           key={label}
           className={`relative grid place-items-center ${
-            large ? "h-32 w-32 sm:h-36 sm:w-36" : "h-19 w-19 sm:h-24 sm:w-24"
+            large
+              ? "h-32 w-32 short:h-26 short:w-26 sm:h-36 sm:w-36"
+              : "size-[min(4.9rem,20.5vw)] sm:size-24"
           }`}
         >
           <Scallop
@@ -65,7 +67,7 @@ export function CountdownClock({
           <div className="relative">
             <div
               className={`relative overflow-hidden font-display leading-none ${
-                large ? "h-13 w-24 text-5xl" : "h-7 w-14 text-2xl sm:h-9 sm:text-3xl"
+                large ? "h-13 w-24 text-5xl short:h-10 short:text-4xl" : "h-7 w-14 text-2xl sm:h-9 sm:text-3xl"
               }`}
             >
               <AnimatePresence initial={false}>
@@ -82,7 +84,7 @@ export function CountdownClock({
               </AnimatePresence>
             </div>
             <div
-              className={`font-medium text-mauve ${large ? "text-base" : "text-xs sm:text-sm"}`}
+              className={`font-medium text-mauve ${large ? "text-base" : "text-[0.8125rem] sm:text-sm"}`}
             >
               {label}
             </div>
@@ -126,15 +128,15 @@ export function Countdown({ onComplete }: { onComplete: () => void }) {
       ) : (
         <motion.section
           key="waiting"
-          className="flex flex-col items-center gap-8"
+          className="flex flex-col items-center gap-7 short:gap-5 sm:gap-8"
           exit={{ opacity: 0, scale: 1.1 }}
           transition={{ duration: 0.5 }}
         >
           <div>
-            <h1 className="font-display text-4xl leading-tight text-balance sm:text-6xl">
+            <h1 className="font-display text-[clamp(1.9rem,10vw,2.25rem)] leading-tight text-balance sm:text-6xl">
               {countdown.heading}
             </h1>
-            <p className="mx-auto mt-4 max-w-md text-lg text-balance">
+            <p className="mx-auto mt-3 max-w-md text-balance sm:mt-4 sm:text-lg">
               {countdown.subtitle}
             </p>
           </div>

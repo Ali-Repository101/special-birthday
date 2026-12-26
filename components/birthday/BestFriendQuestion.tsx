@@ -10,6 +10,10 @@ type Box = Point & { width: number; height: number };
 const DODGE_SECONDS = 0.28;
 /** How close the mouse gets before NO runs away, in px. */
 const SHY_DISTANCE = 60;
+/** Shortest jump NO may make, so it never just shuffles in a corner, in px. */
+const MIN_HOP = 80;
+/** How finely the area is searched for a place to hide. */
+const GRID_STEPS = 12;
 /** Space always kept between NO and YES, in px. */
 const YES_MARGIN = 14;
 
@@ -44,7 +48,7 @@ function Question({ onYes }: { onYes: () => void }) {
   const [offset, setOffset] = useState<Point>({ x: 0, y: 0 });
   const [dodges, setDodges] = useState(0);
 
-  /** Moves NO to the clear spot furthest from the pointer (arena coordinates). */
+  /** Moves NO to a clear spot far from the pointer (arena coordinates). */
   function dodge(pointer: Point, now: number) {
     const arena = arenaRef.current;
     if (!arena || !yesRef.current || !noRef.current) return;
@@ -56,21 +60,28 @@ function Question({ onYes }: { onYes: () => void }) {
     const maxX = arena.clientWidth - home.width;
     const maxY = arena.clientHeight - home.height;
 
-    let best: Point | null = null;
-    let bestDistance = 0;
-    for (let i = 0; i < 60; i++) {
-      const spot = { x: Math.random() * maxX, y: Math.random() * maxY };
-      if (!pathIsClear(from, spot, home, yes)) continue;
-      const distance = Math.hypot(
+    // Scan the whole area, including straight across and straight up or down
+    // from here: on a small phone those can be the only ways past YES.
+    const steps = Array.from({ length: GRID_STEPS + 1 }, (_, i) => i / GRID_STEPS);
+    const xs = [from.x, ...steps.map((step) => step * maxX)];
+    const ys = [from.y, ...steps.map((step) => step * maxY)];
+    const fromPointer = (spot: Point) =>
+      Math.hypot(
         spot.x + home.width / 2 - pointer.x,
         spot.y + home.height / 2 - pointer.y,
       );
-      if (distance > bestDistance) {
-        best = spot;
-        bestDistance = distance;
-      }
-    }
-    if (!best) return;
+    const spots = xs
+      .flatMap((x) => ys.map((y) => ({ x, y })))
+      .filter(
+        (spot) =>
+          Math.hypot(spot.x - from.x, spot.y - from.y) >= MIN_HOP &&
+          pathIsClear(from, spot, home, yes),
+      )
+      .sort((a, b) => fromPointer(b) - fromPointer(a));
+    if (spots.length === 0) return;
+
+    // Any of the furthest few will do, which keeps NO unpredictable.
+    const best = spots[Math.floor(Math.random() * Math.ceil(spots.length / 4))];
 
     lastDodge.current = now;
     setOffset({ x: best.x - home.x, y: best.y - home.y });
@@ -96,17 +107,17 @@ function Question({ onYes }: { onYes: () => void }) {
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.4 }}
     >
-      <h1 className="font-display text-3xl leading-tight text-balance sm:text-5xl">
+      <h1 className="font-display text-[clamp(1.6rem,8vw,1.875rem)] leading-tight text-balance sm:text-5xl">
         {bestFriend.heading}
       </h1>
-      <p className="mt-5 text-2xl font-medium text-balance sm:text-3xl">
+      <p className="mt-3 text-[1.375rem] leading-snug font-medium text-balance sm:mt-5 sm:text-3xl">
         {bestFriend.question}
       </p>
 
       <div
         ref={arenaRef}
         onPointerMove={handlePointerMove}
-        className="relative mt-4 flex h-80 w-full items-center justify-center gap-6 sm:gap-10"
+        className="relative mt-3 flex h-72 short:h-60 sm:mt-4 sm:h-80 w-full items-center justify-center gap-6 sm:gap-10"
       >
         <motion.button
           ref={yesRef}
@@ -143,7 +154,7 @@ export function BestFriendQuestion({ onComplete }: { onComplete: () => void }) {
   const [accepted, setAccepted] = useState(false);
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
       {accepted ? (
         <motion.section
           key="message"
@@ -153,10 +164,10 @@ export function BestFriendQuestion({ onComplete }: { onComplete: () => void }) {
           transition={{ duration: 0.6 }}
         >
           <Burst mix="hearts" count={46} reach={340} />
-          <h1 className="font-display text-4xl leading-tight text-balance sm:text-6xl">
+          <h1 className="font-display text-[clamp(1.75rem,9vw,2.25rem)] leading-tight text-balance sm:text-6xl">
             {bestFriend.acceptedHeading}
           </h1>
-          <div className="mt-8 space-y-4 rounded-[2rem] bg-white/75 p-6 text-lg leading-relaxed shadow-[0_24px_60px_-24px_rgb(110_60_140/0.45)] sm:p-10 sm:text-xl sm:leading-relaxed">
+          <div className="mt-5 space-y-3 rounded-[2rem] bg-white/75 p-5 text-[1.0625rem] leading-relaxed sm:mt-8 sm:space-y-4 shadow-[0_24px_60px_-24px_rgb(110_60_140/0.45)] sm:p-10 sm:text-xl sm:leading-relaxed">
             {bestFriend.acceptedMessage.map((paragraph, i) => (
               <motion.p
                 key={i}
@@ -169,7 +180,7 @@ export function BestFriendQuestion({ onComplete }: { onComplete: () => void }) {
               </motion.p>
             ))}
           </div>
-          <PrimaryButton className="mt-9" onClick={onComplete}>
+          <PrimaryButton className="mt-6 sm:mt-9" onClick={onComplete}>
             {bestFriend.button}
           </PrimaryButton>
         </motion.section>

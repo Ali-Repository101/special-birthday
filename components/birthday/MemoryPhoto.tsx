@@ -14,10 +14,12 @@ type MemoryPhotoProps = {
   memory: Memory;
   sizes: string;
   fit: "cover" | "contain";
+  /** Reports the photo's width divided by its height once it loads. */
+  onShape?: (ratio: number) => void;
 };
 
 /** Fills its parent. Any image URL works without touching next.config.ts. */
-export function MemoryPhoto({ memory, sizes, fit }: MemoryPhotoProps) {
+export function MemoryPhoto({ memory, sizes, fit, onShape }: MemoryPhotoProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -39,6 +41,9 @@ export function MemoryPhoto({ memory, sizes, fit }: MemoryPhotoProps) {
       loader={isCloudinary ? cloudinaryLoader : undefined}
       unoptimized={!isCloudinary}
       draggable={false}
+      onLoad={({ currentTarget: { naturalWidth, naturalHeight } }) =>
+        onShape?.(naturalWidth / naturalHeight)
+      }
       onError={() => setFailed(true)}
       className={fit === "cover" ? "object-cover" : "object-contain"}
     />

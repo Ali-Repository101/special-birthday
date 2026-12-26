@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 export function HeartLock({ open }: { open: boolean }) {
   return (
     <motion.div
-      className="relative h-32 w-32 sm:h-36 sm:w-36"
+      className="relative h-28 w-28 short:h-22 short:w-22 sm:h-36 sm:w-36"
       animate={open ? { scale: [1, 0.92, 1.15, 1.05] } : { scale: 1 }}
       transition={{ duration: 0.9 }}
     >

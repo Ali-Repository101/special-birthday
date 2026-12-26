@@ -16,7 +16,13 @@ import { PasswordGate } from "./PasswordGate";
 const STAGES_WITH_MUSIC: Stage[] = ["welcome", "memories", "friends", "final"];
 
 /** Fades a stage in and out, and starts it at the top of the page. */
-function StageFrame({ children, takeFocus }: { children: ReactNode; takeFocus: boolean }) {
+type StageFrameProps = {
+  children: ReactNode;
+  takeFocus: boolean;
+  hasMusic: boolean;
+};
+
+function StageFrame({ children, takeFocus, hasMusic }: StageFrameProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -29,7 +35,7 @@ function StageFrame({ children, takeFocus }: { children: ReactNode; takeFocus: b
     <motion.main
       ref={ref}
       tabIndex={-1}
-      className="flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip px-5 py-20 text-center outline-none"
+      className={`stage ${hasMusic ? "stage-with-music" : ""} flex min-h-svh w-full flex-col items-center justify-center overflow-x-clip text-center outline-none`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -43,6 +49,8 @@ function StageFrame({ children, takeFocus }: { children: ReactNode; takeFocus: b
 export function BirthdayExperience() {
   const [stage, setStage] = useState<Stage>("password");
   const [hasMoved, setHasMoved] = useState(false);
+
+  const hasMusic = STAGES_WITH_MUSIC.includes(stage);
 
   const goTo = (next: Stage) => () => {
     setHasMoved(true);
@@ -63,9 +71,9 @@ export function BirthdayExperience() {
   return (
     <MotionConfig reducedMotion="user">
       <Backdrop stage={stage} />
-      {STAGES_WITH_MUSIC.includes(stage) && <MusicPlayer />}
+      {hasMusic && <MusicPlayer />}
       <AnimatePresence mode="wait">
-        <StageFrame key={stage} takeFocus={hasMoved}>
+        <StageFrame key={stage} takeFocus={hasMoved} hasMusic={hasMusic}>
           {screens[stage]}
         </StageFrame>
       </AnimatePresence>
