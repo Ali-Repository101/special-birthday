@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-yeseva), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-hand: var(--font-gaegu), cursive;
+}
+
+@theme {
+  --color-plum: #4b2348;
+  --color-mauve: #74496f;
+  --color-rose: #c62c69;
+  --color-rose-deep: #a81f55;
+  --color-blush: #ffd9e6;
+  --color-petal: #ff9dbf;
+  --color-lilac: #d9c6f7;
+  --color-peach: #ffd6bd;
+  --color-cream: #fff8ef;
+}
+
+html {
+  background: #f3def6;
+  color-scheme: light;
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--color-plum);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-rose);
+  outline-offset: 3px;
+}
+
+/* Particles read their size, position and timing from inline variables. */
+.particle {
+  position: absolute;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+}
+
+.particle-fall {
+  top: 0;
+  animation: fall var(--duration) linear var(--delay) infinite;
+}
+
+.particle-rise {
+  top: 0;
+  animation: rise var(--duration) linear var(--delay) infinite;
+}
+
+.particle-twinkle {
+  top: var(--y);
+  animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--sway), 50vh, 0) rotate(200deg);
+  }
+  to {
+    transform: translate3d(0, 112vh, 0) rotate(400deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translate3d(0, 110vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--sway), 50vh, 0);
+  }
+  to {
+    transform: translate3d(0, -12vh, 0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, 0, 0);
+  }
+  to {
+    transform: translate3d(3%, 0, 0);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1, 1) rotate(-3deg);
+  }
+  to {
+    transform: scale(0.86, 1.14) rotate(4deg);
+  }
+}
+
+@keyframes equalise {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 14px rgb(255 255 255 / 0.7);
+  }
+  to {
+    text-shadow:
+      0 0 26px rgb(255 255 255 / 1),
+      0 0 52px rgb(255 157 191 / 0.75);
+  }
+}
+
+@keyframes halo {
+  from {
+    box-shadow: 0 10px 28px -8px rgb(198 44 105 / 0.55);
+  }
+  to {
+    box-shadow:
+      0 10px 28px -8px rgb(198 44 105 / 0.55),
+      0 0 0 10px rgb(255 157 191 / 0.35),
+      0 0 46px 10px rgb(255 157 191 / 0.6);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-drift {
+  animation: drift 24s ease-in-out infinite alternate;
+}
+.animate-bob {
+  animation: bob 3.4s ease-in-out infinite alternate;
+}
+.animate-flicker {
+  animation: flicker 0.5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.animate-equalise {
+  animation: equalise 0.55s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+.animate-glow {
+  animation: glow 2.6s ease-in-out infinite alternate;
+}
+.animate-halo {
+  animation: halo 1.4s ease-in-out infinite alternate;
+}
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+/* Reduced motion: hold everything still, and leave a few particles resting
+   on the page so it stays decorated. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .particle-fall,
+  .particle-rise {
+    top: var(--y);
+    opacity: 0.45;
+  }
+  .animate-glow {
+    text-shadow: 0 0 26px #fff;
+  }
+}
