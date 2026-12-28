@@ -49,6 +49,7 @@ function StageFrame({ children, takeFocus, hasMusic }: StageFrameProps) {
 export function BirthdayExperience() {
   const [stage, setStage] = useState<Stage>("password");
   const [hasMoved, setHasMoved] = useState(false);
+  const [videoActive, setVideoActive] = useState(false);
 
   const hasMusic = STAGES_WITH_MUSIC.includes(stage);
 
@@ -63,7 +64,7 @@ export function BirthdayExperience() {
     quiz: <BirthdayQuiz onComplete={goTo("flowers")} />,
     flowers: <FlowerShower onComplete={goTo("welcome")} />,
     welcome: <BirthdayWelcome onComplete={goTo("memories")} />,
-    memories: <MemoryGallery onComplete={goTo("friends")} />,
+    memories: <MemoryGallery onComplete={goTo("friends")} onVideoActive={setVideoActive} />,
     friends: <BestFriendQuestion onComplete={goTo("final")} />,
     final: <FinalBirthdayMessage onReplay={goTo("password")} />,
   };
@@ -71,7 +72,7 @@ export function BirthdayExperience() {
   return (
     <MotionConfig reducedMotion="user">
       <Backdrop stage={stage} />
-      {hasMusic && <MusicPlayer />}
+      {hasMusic && <MusicPlayer hushed={videoActive} />}
       <AnimatePresence mode="wait">
         <StageFrame key={stage} takeFocus={hasMoved} hasMusic={hasMusic}>
           {screens[stage]}

@@ -3,6 +3,9 @@
 /* A phone with its browser bars showing: little height to spare. */
 @custom-variant short (@media (max-width: 639px) and (max-height: 620px));
 
+/* A phone held sideways. */
+@custom-variant squat (@media (max-height: 480px));
+
 @theme inline {
   --font-display: var(--font-yeseva), Georgia, serif;
   --font-sans: var(--font-figtree), system-ui, sans-serif;
@@ -64,6 +67,22 @@ button {
   .stage {
     --stage-top: 5rem;
     padding-bottom: 5rem;
+  }
+}
+
+/* Full-screen memory viewer. --room is the height left for the photo or video
+   once the caption, the buttons and the safe areas have had their share. */
+.viewer {
+  --safe-y: calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  --room: calc(100dvh - 15.5rem - var(--safe-y));
+  padding: calc(1rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    calc(1rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+/* Phones held sideways: the buttons move beside the card. */
+@media (max-height: 480px) {
+  .viewer {
+    --room: calc(100dvh - 7.5rem - var(--safe-y));
   }
 }
 

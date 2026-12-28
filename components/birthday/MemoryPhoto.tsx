@@ -4,21 +4,38 @@ import { gallery, type Memory } from "@/config/birthday";
 import { Blossom } from "./Shapes";
 
 const CLOUDINARY_UPLOAD = /^(https:\/\/res\.cloudinary\.com\/.+?\/image\/upload\/)(.+)$/;
+const CLOUDINARY_VIDEO = /^(https:\/\/res\.cloudinary\.com\/.+?\/video\/upload\/)(.+)\.\w+$/;
 
 /** Asks Cloudinary for a right-sized, compressed copy of the photo. */
-function cloudinaryLoader({ src, width }: ImageLoaderProps) {
+function photoLoader({ src, width }: ImageLoaderProps) {
   return src.replace(CLOUDINARY_UPLOAD, `$1f_auto,q_auto,c_limit,w_${width}/$2`);
+}
+
+/** Asks Cloudinary for one still frame of the video. */
+function coverLoader(second: number) {
+  return ({ src, width }: ImageLoaderProps) =>
+    src.replace(CLOUDINARY_VIDEO, `$1f_jpg,q_auto,c_limit,so_${second},w_${width}/$2.jpg`);
+}
+
+function loaderFor(memory: Memory) {
+  if (memory.type === "video") {
+    return CLOUDINARY_VIDEO.test(memory.src) ? coverLoader(memory.coverAt) : undefined;
+  }
+  return CLOUDINARY_UPLOAD.test(memory.src) ? photoLoader : undefined;
 }
 
 type MemoryPhotoProps = {
   memory: Memory;
   sizes: string;
   fit: "cover" | "contain";
-  /** Reports the photo's width divided by its height once it loads. */
+  /** Reports the picture's width divided by its height once it loads. */
   onShape?: (ratio: number) => void;
 };
 
-/** Fills its parent. Any image URL works without touching next.config.ts. */
+/**
+ * Shows a photo, or the cover picture of a video. Fills its parent. Any image
+ * URL works without touching next.config.ts.
+ */
 export function MemoryPhoto({ memory, sizes, fit, onShape }: MemoryPhotoProps) {
   const [failed, setFailed] = useState(false);
 
@@ -31,20 +48,21 @@ export function MemoryPhoto({ memory, sizes, fit, onShape }: MemoryPhotoProps) {
     );
   }
 
-  const isCloudinary = CLOUDINARY_UPLOAD.test(memory.src);
+  const loader = loaderFor(memory);
   return (
     <Image
       src={memory.src}
       alt={memory.alt}
       fill
       sizes={sizes}
-      loader={isCloudinary ? cloudinaryLoader : undefined}
-      unoptimized={!isCloudinary}
+      loader={loader}
+      unoptimized={!loader}
       draggable={false}
       onLoad={({ currentTarget: { naturalWidth, naturalHeight } }) =>
         onShape?.(naturalWidth / naturalHeight)
       }
       onError={() => setFailed(true)}
+      style={{ objectPosition: fit === "cover" ? memory.focus : undefined }}
       className={fit === "cover" ? "object-cover" : "object-contain"}
     />
   );

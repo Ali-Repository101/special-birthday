@@ -8,8 +8,13 @@ const FADE_INTERVAL_MS = 80;
 const roundButton =
   "grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-blush";
 
+type MusicPlayerProps = {
+  /** Holds the song while a video with its own sound is open. */
+  hushed: boolean;
+};
+
 /** Stays mounted from the welcome screen on, so the song never restarts. */
-export function MusicPlayer() {
+export function MusicPlayer({ hushed }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -35,6 +40,15 @@ export function MusicPlayer() {
     document.addEventListener("visibilitychange", handleVisibility);
     return () => document.removeEventListener("visibilitychange", handleVisibility);
   }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!hushed || !audio || audio.paused) return;
+    audio.pause();
+    return () => {
+      audio.play().catch(() => undefined);
+    };
+  }, [hushed]);
 
   // Ease the volume up from silence every time playback begins.
   useEffect(() => {

@@ -1,6 +1,6 @@
 /**
  * Everything you might want to change lives in this file:
- * password, quiz, photos, music, dates and every message on screen.
+ * password, quiz, photos, videos, music, dates and every message on screen.
  */
 
 export type PasswordQuestion = {
@@ -20,13 +20,27 @@ export type QuizQuestion = {
   praise: string;
 };
 
-export type Memory = {
+type MemoryBase = {
   /** A local path ("/images/memory-1.jpg") or a full Cloudinary URL. */
   src: string;
   caption: string;
-  /** Describes the photo for screen readers. */
+  /** Describes the photo or video for screen readers. */
   alt: string;
+  /** "wide" cards take a full row on phones; "tall" cards sit side by side. */
+  size: "wide" | "tall";
+  /** Which part stays visible when the card crops it, e.g. "50% 80%". */
+  focus?: string;
 };
+
+export type PhotoMemory = MemoryBase & { type: "photo" };
+
+export type VideoMemory = MemoryBase & {
+  type: "video";
+  /** The second of the video to use as its cover picture. */
+  coverAt: number;
+};
+
+export type Memory = PhotoMemory | VideoMemory;
 
 /* ------------------------------------------------------------------ */
 /* Date                                                                */
@@ -189,47 +203,87 @@ export const music = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 6. Memories: replace src with your own Cloudinary URLs              */
+/* 6. Memories: photos and videos, from your own Cloudinary URLs       */
 /* ------------------------------------------------------------------ */
 
 export const gallery = {
   heading: "Little Moments, Beautiful Memories ✨",
-  subtitle: "Tap a photo to take a closer look.",
-  fallback: "This photo is on its way",
+  subtitle: "Tap a photo to look closer, or a video to relive it.",
+  fallback: "This memory is on its way",
+  videoLabel: "Video",
+  videoError: "This video couldn't load just now.",
+  retryLabel: "Try again",
+  closeLabel: "Close",
   button: "One more thing...",
 };
 
-/** "a_-90" in these URLs turns the photos upright; they were uploaded sideways. */
+/**
+ * Shown in this order, photos and videos together. "a_-90" and "a_90" in a URL
+ * turn it upright; those were uploaded sideways.
+ */
 export const memories: Memory[] = [
   {
+    type: "photo",
     src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274626/WhatsApp_Image_2026-12-26_at_2.09.15_PM.jpg",
     caption: "A little moment, a big memory.",
     alt: "Two friends leaning their heads together with little golden moons on their faces",
+    size: "wide",
   },
   {
-    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274626/WhatsApp_Image_2026-12-26_at_2.09.08_PM.jpg",
-    caption: "Keep smiling, always!",
-    alt: "Two friends taking a selfie together at home",
+    type: "video",
+    src: "https://res.cloudinary.com/ocah0kcb/video/upload/v1798440208/WhatsApp_Video_2026-12-28_at_12.10.08_PM.mp4",
+    coverAt: 1,
+    caption: "More memories, more laughter!",
+    alt: "Video of two friends standing close together on a rooftop",
+    size: "tall",
+    focus: "50% 75%",
   },
   {
+    type: "photo",
     src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274626/WhatsApp_Image_2026-12-26_at_2.09.13_PM.jpg",
     caption: "Life is better with beautiful memories.",
     alt: "Two friends side by side, smiling in warm light",
+    size: "tall",
+    focus: "56% 50%",
   },
   {
+    type: "video",
+    src: "https://res.cloudinary.com/ocah0kcb/video/upload/a_90/v1798440215/WhatsApp_Video_2026-12-27_at_11.21.32_PM.mp4",
+    coverAt: 3,
+    caption: "Some smiles deserve a replay.",
+    alt: "Video of two friends together, one smiling with hands raised",
+    size: "wide",
+  },
+  {
+    type: "photo",
+    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274626/WhatsApp_Image_2026-12-26_at_2.09.08_PM.jpg",
+    caption: "Keep smiling, always!",
+    alt: "Two friends taking a selfie together at home",
+    size: "wide",
+  },
+  {
+    type: "video",
+    src: "https://res.cloudinary.com/ocah0kcb/video/upload/v1798440220/WhatsApp_Video_2026-12-28_at_12.10.07_PM.mp4",
+    coverAt: 3,
+    caption: "Your story is just getting started.",
+    alt: "Video of two friends under a bright blue sky",
+    size: "tall",
+    focus: "50% 45%",
+  },
+  {
+    type: "video",
+    src: "https://res.cloudinary.com/ocah0kcb/video/upload/v1798440215/WhatsApp_Video_2026-12-27_at_11.24.04_PM.mp4",
+    coverAt: 0,
+    caption: "A moment worth pressing play for.",
+    alt: "Selfie video of two friends, one smiling at the camera",
+    size: "tall",
+  },
+  {
+    type: "photo",
     src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274625/WhatsApp_Image_2026-12-26_at_2.09.16_PM.jpg",
     caption: "Your happiness is contagious.",
     alt: "Two friends in a close-up selfie, one with a big smile",
-  },
-  {
-    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274625/WhatsApp_Image_2026-12-26_at_2.09.16_PM.jpg",
-    caption: "More memories, more laughter!",
-    alt: "Two friends in a close-up selfie, one with a big smile",
-  },
-  {
-    src: "https://res.cloudinary.com/ocah0kcb/image/upload/a_-90/v1798274626/WhatsApp_Image_2026-12-26_at_2.09.15_PM.jpg",
-    caption: "Your story is just getting started.",
-    alt: "Two friends leaning their heads together with little golden moons on their faces",
+    size: "wide",
   },
 ];
 
